@@ -19,7 +19,7 @@ Professor Behnam Malakooti.
 | `src/gdt_market/replication.py`, `out_of_sample.py` | 50-target in-sample frontier and the 52/12-week out-of-sample protocol |
 | `src/gdt_market/allocation.py` | Mixed GDT allocation used by the app |
 | `experiments/` | `run_our_data.py`, `run_rolling_oos.py`, `fetch_indices.py`, `build_ui_snapshot.py` |
-| `notebooks/our_data.ipynb` | Weekly returns, in-sample frontiers, out-of-sample tables and figures, comparison with the indices |
+| `notebooks/our_data.ipynb` | Weekly returns, in-sample frontiers, out-of-sample tables and figures, comparison with the indices, rolling growth-of-1 figure |
 | `app/dreas_app.py` | Streamlit interface |
 | `data/raw/` | Daily price history from Nasdaq.com, Sept 2016 to Sept 2026 (47 stocks; Corteva and Palantir are dropped for short history, leaving 45) |
 | `data/processed/` | Weekly Dow Jones, Nasdaq-100 and S&P 500 closes (FRED / Yahoo Finance) and the app snapshot |
