@@ -18,7 +18,7 @@ Professor Behnam Malakooti.
 | `src/gdt_market/rolling_oos.py` | Rolling out-of-sample comparison: RA-GDT vs 1/N, M-V with Ledoit-Wolf, CARA, CVaR and CPT, with a 5 % holding cap |
 | `src/gdt_market/replication.py`, `out_of_sample.py` | 50-target in-sample frontier and the 52/12-week out-of-sample protocol |
 | `src/gdt_market/allocation.py` | Mixed GDT allocation used by the app |
-| `experiments/` | `run_our_data.py`, `run_rolling_oos.py`, `fetch_indices.py`, `build_ui_snapshot.py` |
+| `experiments/` | `run_our_data.py`, `run_extra_models.py` (CVaR and CPT), `run_rolling_oos.py`, `fetch_indices.py`, `build_ui_snapshot.py` |
 | `notebooks/our_data.ipynb` | Weekly returns, in-sample frontiers, out-of-sample tables and figures, comparison with the indices, rolling growth-of-1 figure |
 | `app/dreas_app.py` | Streamlit interface |
 | `data/raw/` | Daily price history from Nasdaq.com, Sept 2016 to Sept 2026 (47 stocks; Corteva and Palantir are dropped for short history, leaving 45) |
@@ -38,6 +38,8 @@ pip install -e ".[dev,experiments,ui]"
 
 ```bash
 python experiments/run_our_data.py       # in-sample and 52/12 out-of-sample, writes results/our_data/
+python experiments/run_extra_models.py   # CVaR and CPT on the same grid and windows
+python experiments/run_our_data.py       # again, to add CVaR and CPT to the summaries
 python experiments/run_rolling_oos.py    # rolling comparison, writes results/our_data_rolling/
 jupyter notebook notebooks/our_data.ipynb
 streamlit run app/dreas_app.py
