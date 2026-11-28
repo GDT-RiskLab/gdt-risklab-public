@@ -165,5 +165,31 @@ def solve_cpt_fmincon(
         w = res.x
     except _Budget:
         w = last[0]
+    if b0 is not None:
+        w = _restore_target(w, means, b0, relation, max_weight)
     w = np.clip(w, 0.0, max_weight)
     return w / w.sum()
+
+
+def _restore_target(w: Array, means: Array, b0: float, relation: str, cap: float) -> Array:
+    """Nearest point to ``w`` with ``sum x = 1``, the target and ``0 <= x <= cap``.
+
+    An SQP iterate can miss the linear constraints by a little (SciPy >= 1.16 leaves up to
+    about 1e-6 on the target when the budget stops the run). ``fmincon`` keeps its iterates
+    on linear constraints once it has reached them, so the iterate is moved back onto the
+    feasible set, by the smallest Euclidean step. Points already feasible are returned as is.
+    """
+    w = np.clip(np.asarray(w, dtype=float), 0.0, cap)
+    gap = means @ w / w.sum() - b0
+    if abs(w.sum() - 1.0) <= 1e-12 and (gap >= -1e-12 if relation == "ge" else abs(gap) <= 1e-12):
+        return w
+    from scipy.optimize import minimize
+
+    n = len(w)
+    cons = [{"type": "eq", "fun": lambda x: x.sum() - 1.0, "jac": lambda x: np.ones(n)},
+            {"type": "eq" if relation == "eq" else "ineq", "fun": lambda x: means @ x - b0,
+             "jac": lambda x: means}]
+    res = minimize(lambda x: (float((x - w) @ (x - w)), 2 * (x - w)), w, jac=True,
+                   method="SLSQP", bounds=[(0.0, cap)] * n, constraints=cons,
+                   options={"maxiter": 200, "ftol": 1e-16})
+    return res.x
